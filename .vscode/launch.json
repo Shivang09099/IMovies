@@ -1,5 +1,12 @@
 {
   "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "Run IMovies (server + client)",
+      "configurations": ["Debug server", "Client (Vite)"],
+      "stopAll": true
+    }
+  ],
   "configurations": [
     {
       "name": "Debug server",
@@ -9,6 +16,13 @@
       "program": "${workspaceFolder}/server/index.js",
       "envFile": "${workspaceFolder}/server/.env",
       "console": "integratedTerminal"
+    },
+    {
+      "name": "Client (Vite)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/client"
     },
     {
       "name": "Open app in Chrome",
