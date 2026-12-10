@@ -28,6 +28,15 @@ app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 
 app.use('/api', notFound);
+
+// In production the built React app (client/dist) is served by this same server,
+// so one hosted service gives both the website and the API.
+const clientDist = path.join(__dirname, '..', 'client', 'dist');
+if (require('fs').existsSync(path.join(clientDist, 'index.html'))) {
+  app.use(express.static(clientDist));
+  app.get(/^\/(?!api|uploads).*/, (req, res) => res.sendFile(path.join(clientDist, 'index.html')));
+}
+
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 8000;

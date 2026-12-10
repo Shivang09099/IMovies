@@ -33,6 +33,11 @@ const theaters = [
 
 (async () => {
   await mongoose.connect(process.env.MONGO_URI);
+  // --if-stale (used by the hosted demo on start-up): only reseed when no upcoming shows are left
+  if (process.argv.includes('--if-stale') && (await Show.countDocuments({ startTime: { $gt: new Date() } })) > 0) {
+    console.log('Seed skipped: upcoming shows already exist');
+    return mongoose.disconnect();
+  }
   await Promise.all([User, Movie, Theater, Show, Booking, Payment, Review].map((m) => m.deleteMany({})));
 
   await User.create(ADMIN);
