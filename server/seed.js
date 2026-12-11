@@ -16,13 +16,19 @@ const USER = { name: 'Sarah', email: 'sarah@imovies.test', password: 'Sarah@123'
 
 const days = (n) => new Date(Date.now() + n * 86400000);
 
+// Free Unsplash photos (unsplash.com/license), cropped by the image CDN to poster (2:3) and banner (wide) sizes
+const img = (id) => ({
+  poster: `https://images.unsplash.com/photo-${id}?w=500&h=750&fit=crop&q=75`,
+  banner: `https://images.unsplash.com/photo-${id}?w=1600&h=640&fit=crop&q=75`,
+});
+
 const movies = [
-  { title: 'Midnight Express Line', genre: ['Thriller', 'Action'], language: 'English', duration: 128, cast: ['Ava Reyes', 'Marcus Hale'], director: 'L. Moreno', releaseDate: days(-10), certificate: 'UA', description: 'A night-shift train conductor uncovers a heist planned on the last train out of the city.' },
-  { title: 'Monsoon Letters', genre: ['Drama', 'Romance'], language: 'Hindi', duration: 142, cast: ['Ishaan Kapoor', 'Meera Nair'], director: 'R. Sen', releaseDate: days(-5), certificate: 'U', description: 'Two strangers keep writing to each other through one long rainy season in Mumbai.' },
-  { title: 'Orbit Nine', genre: ['Sci-Fi', 'Adventure'], language: 'English', duration: 135, cast: ['Noah Kim', 'Leila Haddad'], director: 'J. Park', releaseDate: days(-20), certificate: 'UA', description: 'The crew of a mining station must decide who goes home when only one pod remains.' },
-  { title: 'Kaatru Veliyidai Rising', genre: ['Action', 'Drama'], language: 'Tamil', duration: 150, cast: ['Arjun Das', 'Priya Raman'], director: 'S. Kumar', releaseDate: days(-2), certificate: 'UA', description: 'A retired pilot returns for one final rescue mission over the Western Ghats.' },
-  { title: 'The Laughing Café', genre: ['Comedy', 'Family'], language: 'Telugu', duration: 118, cast: ['Ravi Teja Rao', 'Anjali Devi'], director: 'K. Reddy', releaseDate: days(-1), certificate: 'U', description: 'Three siblings try to save their grandfather’s café with a very bad comedy night.' },
-  { title: 'Shadows of Hampi', genre: ['Mystery', 'Thriller'], language: 'Kannada', duration: 126, cast: ['Kiran Gowda', 'Divya Shetty'], director: 'M. Rao', releaseDate: days(14), certificate: 'A', description: 'An archaeologist finds a map that someone is willing to kill for. (Upcoming release)' },
+  { ...img('1671994626086-9270ada5c97c'), title: 'Midnight Express Line', genre: ['Thriller', 'Action'], language: 'English', duration: 128, cast: ['Ava Reyes', 'Marcus Hale'], director: 'L. Moreno', releaseDate: days(-10), certificate: 'UA', description: 'A night-shift train conductor uncovers a heist planned on the last train out of the city.' },
+  { ...img('1591688497614-6691510da903'), title: 'Monsoon Letters', genre: ['Drama', 'Romance'], language: 'Hindi', duration: 142, cast: ['Ishaan Kapoor', 'Meera Nair'], director: 'R. Sen', releaseDate: days(-5), certificate: 'U', description: 'Two strangers keep writing to each other through one long rainy season in Mumbai.' },
+  { ...img('1759327769172-b6a041f5ed03'), title: 'Orbit Nine', genre: ['Sci-Fi', 'Adventure'], language: 'English', duration: 135, cast: ['Noah Kim', 'Leila Haddad'], director: 'J. Park', releaseDate: days(-20), certificate: 'UA', description: 'The crew of a mining station must decide who goes home when only one pod remains.' },
+  { ...img('1659686372471-2fedb9dbd60a'), title: 'Kaatru Veliyidai Rising', genre: ['Action', 'Drama'], language: 'Tamil', duration: 150, cast: ['Arjun Das', 'Priya Raman'], director: 'S. Kumar', releaseDate: days(-2), certificate: 'UA', description: 'A retired pilot returns for one final rescue mission over the Western Ghats.' },
+  { ...img('1728221998626-29cd76e95ced'), title: 'The Laughing Café', genre: ['Comedy', 'Family'], language: 'Telugu', duration: 118, cast: ['Ravi Teja Rao', 'Anjali Devi'], director: 'K. Reddy', releaseDate: days(-1), certificate: 'U', description: 'Three siblings try to save their grandfather’s café with a very bad comedy night.' },
+  { ...img('1616606484004-5ef3cc46e39d'), title: 'Shadows of Hampi', genre: ['Mystery', 'Thriller'], language: 'Kannada', duration: 126, cast: ['Kiran Gowda', 'Divya Shetty'], director: 'M. Rao', releaseDate: days(14), certificate: 'A', description: 'An archaeologist finds a map that someone is willing to kill for. (Upcoming release)' },
 ];
 
 const theaters = [

@@ -116,12 +116,12 @@ export default function SeatSelection() {
           <span><i /> Available</span>
           <span><i style={{ background: '#2e8b57', borderColor: '#2e8b57' }} /> Selected</span>
           <span><i style={{ background: '#5a3a1a', borderColor: '#5a3a1a' }} /> On hold</span>
-          <span><i style={{ background: '#3a3f4a', borderColor: '#3a3f4a' }} /> Booked</span>
+          <span><i style={{ background: '#2c2f4d', borderColor: '#2c2f4d' }} /> Booked</span>
         </div>
       </div>
 
       {selected.length > 0 && (
-        <div className="position-fixed bottom-0 start-0 end-0 im-navbar py-3" style={{ borderTop: '1px solid #2a2f3a' }}>
+        <div className="position-fixed bottom-0 start-0 end-0 im-navbar py-3" style={{ borderTop: '1px solid rgba(255,255,255,0.09)' }}>
           <Container className="d-flex align-items-center justify-content-between">
             <div>
               <div className="fw-semibold">{selected.length} seat(s): {[...selected].sort().join(', ')}</div>

@@ -11,6 +11,7 @@ const movieSchema = new mongoose.Schema(
     director: { type: String, default: '' },
     releaseDate: { type: Date, required: true },
     poster: { type: String, default: '' }, // URL or /uploads/<file>
+    banner: { type: String, default: '' }, // wide image for the home carousel and details page
     certificate: { type: String, enum: ['U', 'UA', 'A'], default: 'UA' },
     rating: { type: Number, default: 0 }, // average of reviews
     reviewCount: { type: Number, default: 0 },

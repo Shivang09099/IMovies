@@ -8,6 +8,7 @@ A full-stack **MERN** (MongoDB, Express.js, React, Node.js) movie ticket booking
 
 **Users**
 - Sign up / log in with JWT authentication (passwords hashed with bcrypt)
+- Home page banner carousel of the movies, with a dark indigo and amber theme
 - Browse movies with search, genre / language / rating filters, *Now showing* and *Coming soon*
 - Movie details with show times grouped by date and theater
 - Interactive seat map with classic and premium rows and live availability (refreshes every 5 s)
@@ -18,7 +19,7 @@ A full-stack **MERN** (MongoDB, Express.js, React, Node.js) movie ticket booking
 
 **Admins**
 - Dashboard: revenue, bookings, users, movies, theaters, upcoming shows, revenue per movie
-- Add / edit / hide / delete movies (poster URL or image upload)
+- Add / edit / hide / delete movies (poster URL or image upload, plus a wide banner image URL)
 - Manage theaters and screens
 - Schedule shows (rejects past times and overlapping shows on the same screen) and watch occupancy
 - View and cancel bookings, moderate reviews, view users

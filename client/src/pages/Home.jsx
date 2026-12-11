@@ -1,20 +1,32 @@
 import { useEffect, useState } from 'react';
-import { Alert, Col, Container, Form, Row } from 'react-bootstrap';
+import { Alert, Carousel, Col, Container, Form, Row } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import { FiSearch } from 'react-icons/fi';
+import { FaPlay, FaStar } from 'react-icons/fa';
 import api, { errMsg } from '../api/axios';
 import MovieCard from '../components/MovieCard';
 import { Loader } from '../components/Common';
+import { fmtDuration } from '../utils/format';
 
-// Landing page: hero + browse movies with search and filters
+// Landing page: banner carousel + browse movies with search and filters
 export default function Home() {
   const [movies, setMovies] = useState([]);
   const [filters, setFilters] = useState({ genres: [], languages: [] });
   const [q, setQ] = useState({ search: '', genre: '', language: '', minRating: '', status: 'now' });
+  const [featured, setFeatured] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
     api.get('/movies/filters').then((r) => setFilters(r.data)).catch(() => {});
+    // Banner carousel: every movie that has a banner image, now-showing first
+    api
+      .get('/movies')
+      .then((r) => {
+        const later = (m) => (new Date(m.releaseDate) > new Date() ? 1 : 0);
+        setFeatured(r.data.filter((m) => m.banner).sort((a, b) => later(a) - later(b)));
+      })
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -37,25 +49,58 @@ export default function Home() {
 
   return (
     <>
-      <section className="im-hero">
-        <Container>
-          <h1 className="display-5">Movie tickets, made simple.</h1>
-          <p className="lead text-secondary mb-4">
-            Browse what's playing, pick your show and seats with live availability, and get your e-ticket in seconds.
-          </p>
-          <div className="position-relative" style={{ maxWidth: 520 }}>
-            <FiSearch className="position-absolute text-secondary" style={{ left: 14, top: 13 }} />
-            <Form.Control size="lg" placeholder="Search movies by title" value={q.search} onChange={set('search')} style={{ paddingLeft: 40 }} />
-          </div>
-        </Container>
-      </section>
+      {featured.length > 0 ? (
+        <Carousel fade interval={5000} pause="hover" className="im-carousel">
+          {featured.map((m) => {
+            const upcoming = new Date(m.releaseDate) > new Date();
+            return (
+              <Carousel.Item key={m._id}>
+                <div className="im-banner">
+                  <img src={m.banner} alt={`${m.title} banner`} />
+                  <Container className="im-banner-content">
+                    <div className="d-flex gap-2 mb-3 flex-wrap">
+                      <span className="im-pill hot">{upcoming ? 'Coming soon' : 'Now showing'}</span>
+                      <span className="im-pill">{m.certificate}</span>
+                      <span className="im-pill">{m.language}</span>
+                      {m.rating > 0 && <span className="im-pill"><FaStar className="text-warning" /> {m.rating}</span>}
+                    </div>
+                    <h1 className="mb-2">{m.title}</h1>
+                    <div className="text-secondary mb-3">{m.genre.join(' • ')} · {fmtDuration(m.duration)}</div>
+                    <p className="mb-4" style={{ color: '#d4d6ee' }}>{m.description}</p>
+                    <div>
+                      <Link to={`/movies/${m._id}`} className="btn btn-danger btn-lg px-4">
+                        <FaPlay size={13} className="me-2" />
+                        {upcoming ? 'View details' : 'Book tickets'}
+                      </Link>
+                    </div>
+                  </Container>
+                </div>
+              </Carousel.Item>
+            );
+          })}
+        </Carousel>
+      ) : (
+        <div className="im-banner d-flex align-items-center">
+          <Container className="im-banner-content">
+            <h1>Movie tickets, <span className="text-accent">made simple.</span></h1>
+          </Container>
+        </div>
+      )}
 
-      <Container className="mt-4">
+      <Container>
+        <div className="im-search">
+          <FiSearch className="position-absolute text-secondary" style={{ left: 20, top: 18 }} size={18} />
+          <Form.Control size="lg" placeholder="Search movies by title" value={q.search} onChange={set('search')} />
+        </div>
+      </Container>
+
+      <Container className="mt-5">
+        <h3 className="im-section-title mb-3">Browse movies</h3>
         <Row className="g-2 align-items-center mb-4">
           <Col xs="auto">
-            <div className="btn-group">
+            <div className="im-seg">
               {[['now', 'Now showing'], ['upcoming', 'Coming soon'], ['', 'All']].map(([v, label]) => (
-                <button key={label} className={`btn btn-sm ${q.status === v ? 'btn-danger' : 'btn-outline-secondary'}`} onClick={() => setQ({ ...q, status: v })}>
+                <button key={label} className={q.status === v ? 'active' : ''} onClick={() => setQ({ ...q, status: v })}>
                   {label}
                 </button>
               ))}

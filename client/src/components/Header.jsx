@@ -1,6 +1,6 @@
 import { Container, Nav, Navbar, NavDropdown } from 'react-bootstrap';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { BiCameraMovie } from 'react-icons/bi';
+import { FaPlay } from 'react-icons/fa';
 import { useAuth } from '../context/AuthContext';
 
 export default function Header() {
@@ -15,8 +15,9 @@ export default function Header() {
   return (
     <Navbar expand="md" variant="dark" className="im-navbar" sticky="top">
       <Container>
-        <Navbar.Brand as={Link} to="/" className="fw-bold">
-          <BiCameraMovie className="me-1 text-danger" size={26} /> IMovies
+        <Navbar.Brand as={Link} to="/" className="im-brand d-flex align-items-center" aria-label="IMovies home">
+          <span className="im-brand-icon"><FaPlay size={13} /></span>
+          I<span className="text-accent">Movies</span>
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="main-nav" />
         <Navbar.Collapse id="main-nav">
@@ -40,7 +41,7 @@ export default function Header() {
             ) : (
               <>
                 <Nav.Link as={NavLink} to="/login">Login</Nav.Link>
-                <Nav.Link as={NavLink} to="/register" className="btn btn-danger btn-sm text-white px-3 ms-md-2">
+                <Nav.Link as={NavLink} to="/register" className="btn btn-danger btn-sm px-3 ms-md-2">
                   Sign up
                 </Nav.Link>
               </>

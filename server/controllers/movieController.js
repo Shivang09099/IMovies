@@ -21,6 +21,7 @@ const buildMovie = (req) => {
   if (b.isActive !== undefined) data.isActive = b.isActive === true || b.isActive === 'true';
   if (req.file) data.poster = `/uploads/${req.file.filename}`;
   else if (b.poster !== undefined) data.poster = b.poster;
+  if (b.banner !== undefined) data.banner = b.banner;
   Object.keys(data).forEach((k) => data[k] === undefined && delete data[k]);
   return data;
 };

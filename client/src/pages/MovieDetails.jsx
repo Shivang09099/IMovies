@@ -77,13 +77,21 @@ export default function MovieDetails() {
   const upcoming = new Date(movie.releaseDate) > new Date();
 
   return (
+    <>
+      {movie.banner && (
+        <div className="im-backdrop">
+          <img src={movie.banner} alt={`${movie.title} banner`} />
+        </div>
+      )}
     <Container className="py-4">
       <Row className="g-4">
         <Col md={3}>
-          <Poster movie={movie} className="rounded-3" />
+          <div className={movie.banner ? 'im-details-poster' : ''}>
+            <Poster movie={movie} className={movie.banner ? '' : 'rounded-3'} />
+          </div>
         </Col>
         <Col md={9}>
-          <h2 className="fw-bold mb-1">{movie.title}</h2>
+          <h1 className="fw-bold mb-1 im-display">{movie.title}</h1>
           <div className="text-secondary mb-2">
             {movie.language} · {fmtDuration(movie.duration)} · {movie.certificate} · Release {fmtDate(movie.releaseDate)}
           </div>
@@ -169,5 +177,6 @@ export default function MovieDetails() {
         ))
       )}
     </Container>
+    </>
   );
 }

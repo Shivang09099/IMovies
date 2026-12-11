@@ -4,7 +4,7 @@ import api, { errMsg } from '../../api/axios';
 import { Loader, Poster } from '../../components/Common';
 import { fmtDate, fmtDuration } from '../../utils/format';
 
-const empty = { title: '', description: '', genre: '', language: '', duration: '', cast: '', director: '', releaseDate: '', certificate: 'UA', poster: '', isActive: true };
+const empty = { title: '', description: '', genre: '', language: '', duration: '', cast: '', director: '', releaseDate: '', certificate: 'UA', poster: '', banner: '', isActive: true };
 
 export default function AdminMovies() {
   const [movies, setMovies] = useState(null);
@@ -32,7 +32,7 @@ export default function AdminMovies() {
     e.preventDefault();
     // multipart so an optional poster image can be uploaded with the details
     const fd = new FormData();
-    ['title', 'description', 'genre', 'language', 'duration', 'cast', 'director', 'releaseDate', 'certificate', 'poster', 'isActive'].forEach((k) => fd.append(k, form[k] ?? ''));
+    ['title', 'description', 'genre', 'language', 'duration', 'cast', 'director', 'releaseDate', 'certificate', 'poster', 'banner', 'isActive'].forEach((k) => fd.append(k, form[k] ?? ''));
     if (file) fd.append('posterFile', file);
     try {
       if (form._id) await api.put(`/movies/${form._id}`, fd);
@@ -105,6 +105,7 @@ export default function AdminMovies() {
                 <Col md={2}><Form.Label>Certificate</Form.Label><Form.Select value={form.certificate} onChange={set('certificate')}><option>U</option><option>UA</option><option>A</option></Form.Select></Col>
                 <Col md={6}><Form.Label>Poster image URL</Form.Label><Form.Control value={form.poster} onChange={set('poster')} placeholder="https://…" /></Col>
                 <Col md={6}><Form.Label>…or upload a poster</Form.Label><Form.Control type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => setFile(e.target.files[0])} /></Col>
+                <Col md={12}><Form.Label>Banner image URL (wide, for the home carousel)</Form.Label><Form.Control value={form.banner || ''} onChange={set('banner')} placeholder="https://…" /></Col>
                 <Col md={12}><Form.Check type="switch" id="active" label="Visible to users" checked={!!form.isActive} onChange={set('isActive')} /></Col>
               </Row>
             </Modal.Body>

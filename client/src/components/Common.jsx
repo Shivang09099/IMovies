@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 export function Footer() {
   return (
     <footer className="im-footer text-center py-4 mt-5">
-      <small>© {new Date().getFullYear()} IMovies — Movie ticket booking made simple.</small>
+      <small>© {new Date().getFullYear()} <span className="text-accent fw-semibold">IMovies</span> — Movie ticket booking made simple. Photos from Unsplash.</small>
     </footer>
   );
 }
